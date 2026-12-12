@@ -11,6 +11,31 @@ API RESTful desenvolvida em **Node.js + TypeScript** para gerenciamento de agend
 
 ---
 
+## Ambiente em Produção (Deploy)
+
+* **URL Base da API:** [https://clinicflow-api-rcco.onrender.com/](https://clinicflow-api-rcco.onrender.com/)
+* **Agendamentos:** [https://clinicflow-api-rcco.onrender.com/appointments](https://clinicflow-api-rcco.onrender.com/appointments)
+* **Health Check:** [https://clinicflow-api-rcco.onrender.com/health](https://clinicflow-api-rcco.onrender.com/health)
+* **Métricas (Prometheus):** [https://clinicflow-api-rcco.onrender.com/metrics](https://clinicflow-api-rcco.onrender.com/metrics)
+
+> **Nota de Disponibilidade:** A aplicação está hospedada no plano gratuito do Render. Caso o serviço esteja em modo de suspensão por inatividade, a primeira requisição pode levar cerca de **30 a 50 segundos** para inicializar o container. As requisições seguintes respondem normalmente em milissegundos.
+
+### Testando a API em Produção
+
+```bash
+# 1. Verificar saúde da aplicação
+curl [https://clinicflow-api-rcco.onrender.com/health](https://clinicflow-api-rcco.onrender.com/health)
+
+# 2. Criar um novo agendamento
+curl -X POST [https://clinicflow-api-rcco.onrender.com/appointments](https://clinicflow-api-rcco.onrender.com/appointments) \
+  -H "Content-Type: application/json" \
+  -d '{"patientName": "Joana Mendes", "symptoms": "dor no peito", "specialty": "Cardiologia", "priority": "urgent", "date": "2026-12-15T10:00:00Z"}'
+
+# 3. Listar agendamentos cadastrados
+curl [https://clinicflow-api-rcco.onrender.com/appointments](https://clinicflow-api-rcco.onrender.com/appointments)
+
+---
+
 ## Pré-requisitos
 
 Antes de começar, certifique-se de ter instalado em sua máquina:

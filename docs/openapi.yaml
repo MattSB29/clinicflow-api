@@ -5,6 +5,8 @@ info:
   version: 1.0.0
 
 servers:
+  - url: https://clinicflow-api-rcco.onrender.com/
+    description: Ambiente de Produção (Render)
   - url: http://localhost:3000
     description: Ambiente Local / Docker
 
